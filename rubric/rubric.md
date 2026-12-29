@@ -5,6 +5,27 @@
 - 条目：15 条二元（是 / 否）条件 = 视觉 5 条（V1–V5）+ 功能 5 条（F1–F5）+ 定量 5 条（Q1–Q5）
 - 机器可读版本：[checks.json](checks.json)；完整实跑记录：[evidence/checks.json](../evidence/checks.json) 与 [evidence/checks.log](../evidence/checks.log)
 
+
+## 离线复验（无需网络、无需浏览器、无需 npm install）
+
+reviewer 若无法运行浏览器检查，可只用 **Node 二进制** 复验全部核心逻辑。参考成品把领域逻辑集中在**零 import 的纯模块** `reference/src/matrix.ts`，因此复验只需要两个文件：
+
+```bash
+# 从仓库根目录，只需 Node 22+（Node 20.x 请加 --experimental-strip-types）
+cd reference
+node scripts/offline-selfcheck.ts
+```
+
+预期输出（末行）：
+
+```text
+SUMMARY pass=37 fail=0 total=37
+```
+
+该脚本逐行打印 `PASS <id> | expected <…> | actual <…>`，覆盖初始 6×8/总 17/gluten 4/milk 5、每行行合计、当前菜明细与三枚徽标、单格切换后行/列/总计数（16 与 17 往返）、切换不改入参、6 行摘要与首行、序列化/解析往返与非法输入回退、重置回 17 与 Scones。退出码 0 = 全部通过。
+
+若已执行过 `npm ci`，也可以用 `npm run selfcheck:offline`（等价命令）或 `npm run verify`（自检 + 类型检查 + vitest 全套）复验。
+
 ## 判定方式
 
 1. 进入 `reference/`，执行 `npm ci`。

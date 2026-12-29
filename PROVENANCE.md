@@ -18,8 +18,9 @@
 | `reference/src/app.ts` | 页面渲染与响应式同步（VanJS 状态 + 派生视图 + 单一 DOM 同步绑定） | 本任务作者 | MIT | 允许 | 允许 |
 | `reference/src/styles.css` | 全部样式（手写，无 CSS 框架） | 本任务作者 | MIT | 允许 | 允许 |
 | `reference/tests/matrix.test.ts` | vitest 单元测试（11 个用例） | 本任务作者 | MIT | 允许 | 允许 |
-| `reference/index.html` `reference/public/favicon.svg` `reference/vite.config.ts` `reference/tsconfig.json` `reference/package.json` `reference/package-lock.json` `reference/scripts/serve.mjs` `reference/scripts/capture-reference.mjs` | 参考成品工程文件 | 本任务作者 | MIT | 允许 | 允许 |
+| `reference/index.html` `reference/public/favicon.svg` `reference/vite.config.ts` `reference/tsconfig.json` `reference/package.json` `reference/package-lock.json` `reference/scripts/serve.mjs` `reference/scripts/capture-reference.mjs` `reference/scripts/collect-evidence.mjs` `reference/scripts/offline-selfcheck.ts` | 参考成品工程文件与离线确定性自检脚本 | 本任务作者 | MIT | 允许 | 允许 |
 | `rubric/rubric.md` `rubric/checks.json` `rubric/run-checks.mjs` | 验收 rubric（15 条二元条件）与可执行检查脚本 | 本任务作者 | MIT | 允许 | 允许 |
+| `evidence/`（含 `offline-selfcheck.log`） | 真实构建日志、测试摘要、Lighthouse 摘要、15 条检查结果、离线自检输出与 11 张截图 | 本任务作者 | CC0 1.0 | 允许 | 允许 |
 | `README.md` `VERIFY.md` `THIRD_PARTY.md` `LICENSE` | 题包说明、验证记录、第三方清单、许可 | 本任务作者 | MIT（正文）/ CC0（数据） | 允许 | 允许 |
 
 ## 二、示例数据声明（重要）

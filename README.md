@@ -48,6 +48,20 @@ npm run checks -- --id F4   # 单独跑一条，输出 PASS/FAIL + 实测值
 - `npm run checks` → `SUMMARY pass=15 fail=0 total=15`（详见 [evidence/checks.log](evidence/checks.log)）。
 - `npm start` → 打印 `READY port=4173`（不打印 URL，避免把本机地址写进文档）；设置 `PORT=0` 可让系统分配端口。
 
+
+## 离线复验（无需网络、无需浏览器、无需 npm install）
+
+领域逻辑集中在零 import 的纯模块 `reference/src/matrix.ts`，reviewer 只需一个 Node 二进制即可独立复验：
+
+```bash
+cd reference
+node scripts/offline-selfcheck.ts     # Node 22 原生；Node 20.x 加 --experimental-strip-types
+```
+
+预期末行：`SUMMARY pass=37 fail=0 total=37`（退出码 0）。每行格式为 `PASS <id> | expected <…> | actual <…>`，37 条断言覆盖初始 17/gluten 4/milk 5、明细与三枚徽标、单格切换后行/列/总计数（16↔17）、切换不改入参、6 行摘要与首行、序列化/解析往返与非法输入回退、重置回 17 与 Scones。该脚本不 import 任何第三方包，**不需要 `npm ci`、不需要 node_modules、不需要网络、不需要浏览器**。
+
+已装依赖时另可用 `npm run selfcheck:offline`（等价）或 `npm run verify`（离线自检 + `tsc --noEmit` + vitest 全套）。原始输出见 [evidence/offline-selfcheck.log](evidence/offline-selfcheck.log)。
+
 ## 逐条测试与预期输出
 
 [evidence/checks.log](evidence/checks.log) 是 `npm run checks` 的真实 stdout，每行一条 `PASS <ID> [类别] 实测值`。逐条断言见 [rubric/rubric.md](rubric/rubric.md) 与 [rubric/checks.json](rubric/checks.json)。

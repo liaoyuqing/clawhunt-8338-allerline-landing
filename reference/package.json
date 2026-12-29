@@ -11,7 +11,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "checks": "node ../rubric/run-checks.mjs",
-    "capture:reference": "node scripts/capture-reference.mjs"
+    "capture:reference": "node scripts/capture-reference.mjs",
+    "selfcheck:offline": "node scripts/offline-selfcheck.ts",
+    "verify": "npm run selfcheck:offline && npm run typecheck && npm test"
   },
   "dependencies": {
     "vanjs-core": "1.5.5"

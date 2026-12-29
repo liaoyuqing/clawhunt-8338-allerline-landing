@@ -40,6 +40,26 @@ npm run capture:reference   # 重新生成 ../assets/reference-{1440,820,390}.pn
 
 汇总行：`SUMMARY pass=15 fail=0 total=15`（[evidence/checks.log](evidence/checks.log) 末行）。
 
+
+## 二之二、离线确定性自检（reviewer 无需网络与浏览器）
+
+**为什么提供**：浏览器与 Lighthouse 类检查依赖本机负载与图形环境；为使任何 reviewer 都能独立复验核心代码路径，参考成品额外提供一个**零依赖、零网络、无需浏览器**的自检脚本。
+
+- 位置：`reference/scripts/offline-selfcheck.ts`（唯一 import 是 `../src/matrix.ts`，而该纯模块**自身没有任何 import**）。
+- 运行：`cd reference && node scripts/offline-selfcheck.ts`（Node 22 原生支持类型剥离；Node 20.x 加 `--experimental-strip-types`）。**不需要 `npm ci`、不需要 node_modules、不需要网络。**
+- 实测：在仅有 `src/matrix.ts` + `scripts/offline-selfcheck.ts` 两个文件的临时目录中（无 node_modules、无 package.json）运行 → `SUMMARY pass=37 fail=0 total=37`，退出码 0。
+- 输出格式：每行 `PASS <id> | expected <…> | actual <…>`，逐条可对照。
+- 断言覆盖（37 条）：
+  - A 组 初始：总 17、gluten 列 4、milk 列 5、6 行行合计（3/2/4/2/3/3）、48 个单元格；
+  - B/C 组 明细与徽标：Scones「含：gluten、eggs、milk」+ 无麸质✗/无乳✗/无坚果✓；Risotto「含：milk、soya」+ 无麸质✓/无乳✗/无坚果✓；
+  - D/E 组 切换：Polenta 取消 nuts → 行 2、nuts 列 0、总 16、无坚果✓，再点恢复 17 与无坚果✗；Scones 取消 gluten → gluten 列 3、行 2、总 16、无麸质✓、明细「eggs,milk」；
+  - F 组 不可变性：原矩阵未被改（仍 17）、两次切换等价于原矩阵；
+  - G 组 摘要：恰 6 行、首行「Scones: gluten, eggs, milk」、取消后首行「Scones: eggs, milk」、末行「Sesame Flatbread: gluten, soya, sesame」；
+  - H 组 持久化契约：键名 `allerline-matrix`、version=1、selected、nuts=false、往返一致、非法与缺失输入回退初始；
+  - I 组 重置：回 17、selected=scones、明细复原。
+- 原始输出存档：`evidence/offline-selfcheck.log`。
+- 另有 vitest 套件（`npm test` → 11 passed）覆盖同一批纯函数；两者互为独立通道。
+
 ## 三、构建与测试产物
 
 - `npm run build`：EXIT=0；`dist/index.html` 16800 B、`dist/assets/index-*.css` 21.29 kB（gzip 4.86 kB）、`dist/assets/index-*.js` 26.14 kB（gzip 10.18 kB）。原始输出见 [evidence/build.log](evidence/build.log)。
