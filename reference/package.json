@@ -1,0 +1,26 @@
+{
+  "name": "allerline-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Allerline SaaS landing page — reference implementation for the B1 Visual Coding task (VanJS 1.5 + Vite 6 + TypeScript + hand-written CSS).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "checks": "node ../rubric/run-checks.mjs",
+    "capture:reference": "node scripts/capture-reference.mjs"
+  },
+  "dependencies": {
+    "vanjs-core": "1.5.5"
+  },
+  "devDependencies": {
+    "lighthouse": "12.8.2",
+    "playwright-core": "1.58.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

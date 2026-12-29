@@ -1,0 +1,183 @@
+{
+  "schema": "allerline.copy.v1",
+  "brand": {
+    "name": "Allerline",
+    "tagline": "菜单过敏原合规"
+  },
+  "skip": "跳到主要内容",
+  "nav": [
+    {
+      "label": "功能特性",
+      "href": "#features"
+    },
+    {
+      "label": "过敏原矩阵",
+      "href": "#matrix"
+    },
+    {
+      "label": "价格方案",
+      "href": "#pricing"
+    },
+    {
+      "label": "客户评价",
+      "href": "#stories"
+    }
+  ],
+  "headerCta": {
+    "label": "预约演示",
+    "href": "#cta"
+  },
+  "hero": {
+    "eyebrow": "为独立咖啡馆与小型餐厅打造",
+    "titleLines": [
+      "每一道菜，",
+      "每一种过敏原，",
+      "都一目了然。"
+    ],
+    "lead": "Allerline 把菜单里的过敏原信息收进一张随时可更新的矩阵：前厅点一下，后厨立刻看见；顾客开口之前，答案已经准备好了。",
+    "primary": {
+      "label": "查看过敏原矩阵",
+      "href": "#matrix"
+    },
+    "secondary": {
+      "label": "预约 15 分钟演示",
+      "href": "#cta"
+    },
+    "note": "覆盖 UK/EU 14 类过敏原中最常被问到的 8 类",
+    "stats": [
+      {
+        "value": "6 道",
+        "label": "示例菜品"
+      },
+      {
+        "value": "8 类",
+        "label": "高频过敏原"
+      },
+      {
+        "value": "30 秒",
+        "label": "完成一次菜单核查"
+      }
+    ],
+    "card": {
+      "title": "周五晚市 · 前厅菜单卡",
+      "status": "菜单已同步 · 2 分钟前",
+      "rows": [
+        {
+          "dish": "Scones",
+          "tags": [
+            "gluten",
+            "eggs",
+            "milk"
+          ],
+          "badge": "无坚果"
+        },
+        {
+          "dish": "Wild Mushroom Risotto",
+          "tags": [
+            "milk",
+            "soya"
+          ],
+          "badge": "无麸质"
+        },
+        {
+          "dish": "Sesame Flatbread",
+          "tags": [
+            "gluten",
+            "sesame",
+            "soya"
+          ],
+          "badge": "无乳"
+        }
+      ],
+      "chip": "30 秒核查",
+      "foot": "示例数据 · 仅用于演示"
+    }
+  },
+  "features": {
+    "eyebrow": "为什么是 Allerline",
+    "title": "把过敏原管理，变成每天顺手的小事。",
+    "lead": "不需要新系统，不需要培训一整天。一张矩阵，覆盖菜单、前厅与后厨最需要的三个瞬间。",
+    "items": [
+      {
+        "icon": "sync",
+        "title": "一处维护，处处同步",
+        "body": "菜品或配方变了，只改矩阵里的那一个格子。前厅看的菜单卡与后厨的备餐表始终是同一份数据。"
+      },
+      {
+        "icon": "clock",
+        "title": "30 秒完成一次核查",
+        "body": "每种过敏原的菜品数量、每道菜的明细与「无麸质 / 无乳 / 无坚果」徽标自动汇总，周五晚市前也能快速过一遍。"
+      },
+      {
+        "icon": "shield",
+        "title": "可审计的过敏原记录",
+        "body": "每次调整都会留下清晰的菜单摘要，方便交接班、培训新员工，以及应对顾客与监管的问询。"
+      }
+    ]
+  },
+  "matrix": {
+    "eyebrow": "可交互演示",
+    "title": "过敏原矩阵，点一下就能改。",
+    "lead": "下面是 Allerline 的示例菜单：6 道菜 × 8 种过敏原。点击任意格子切换「含 / 不含」，数字、徽标与导出摘要会立即同步。所有数据都是示例，不是真实配方。",
+    "panelTitle": "Allerline 示例菜单",
+    "panelHint": "点单元格切换；点菜名查看该菜的明细。",
+    "tableCaption": "示例菜单过敏原矩阵：6 道菜、8 种过敏原，含行与列合计",
+    "tableScrollLabel": "过敏原矩阵表格，可横向滚动",
+    "rowTotalLabel": "行合计",
+    "totalLabel": "菜单总计",
+    "selectedLabel": "当前菜品",
+    "detailIntro": "含：",
+    "detailNone": "不含任何已追踪的过敏原",
+    "badgeLabels": {
+      "glutenFree": "无麸质",
+      "dairyFree": "无乳",
+      "nutFree": "无坚果"
+    },
+    "exportLabel": "导出菜单摘要",
+    "exportHint": "生成 6 行纯文本，可直接粘贴到菜单或交接单。",
+    "summaryLabel": "菜单摘要（6 行文本）",
+    "resetLabel": "重置矩阵",
+    "resetHint": "清空本机保存并回到初始菜单",
+    "legend": "✓ 表示含有该过敏原，— 表示不含；颜色之外同时使用符号与文字标识。"
+  },
+  "pricing": {
+    "eyebrow": "价格方案",
+    "title": "按门店规模选择，随时可以调整。",
+    "lead": "以下价格为示例方案，按月计费，含 14 天试用。所有套餐都包含矩阵编辑、明细徽标与摘要导出。",
+    "badgePopular": "最受欢迎",
+    "note": "示例价格，非真实报价。",
+    "ctaHref": "#cta"
+  },
+  "stories": {
+    "eyebrow": "客户评价（示例）",
+    "title": "前厅与后厨，终于说的是同一份菜单。",
+    "note": "以下评价与店名均为示例文案，用于展示版式，不代表真实客户。"
+  },
+  "cta": {
+    "title": "把过敏原问题，留在顾客开口之前。",
+    "lead": "预约 15 分钟演示，我们会用你的一张菜单，现场搭出第一版过敏原矩阵。",
+    "primary": {
+      "label": "查看过敏原矩阵",
+      "href": "#matrix"
+    },
+    "secondary": {
+      "label": "查看价格方案",
+      "href": "#pricing"
+    },
+    "note": "示例站点，不收集任何个人信息；演示预约暂未接入后端。"
+  },
+  "footer": {
+    "tagline": "菜单过敏原合规，一目了然。",
+    "note": "Allerline 是虚构示例产品。菜品、过敏原、价格与评价仅用于演示与评测，不构成真实食品或医疗建议。",
+    "license": "参考实现代码 MIT · 素材与文案 CC0",
+    "copyright": "© 2026 Allerline（示例品牌）",
+    "navTitle": "页面导航"
+  },
+  "icons": {
+    "check": "✓",
+    "dash": "—",
+    "free": "✓",
+    "contains": "✗",
+    "arrow": "→"
+  }
+}

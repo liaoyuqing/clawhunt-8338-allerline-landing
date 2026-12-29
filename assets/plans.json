@@ -1,0 +1,52 @@
+{
+  "schema": "allerline.plans.v1",
+  "note": "虚构示例价格，非真实报价；按月计费。",
+  "currency": "GBP",
+  "plans": [
+    {
+      "id": "counter",
+      "name": "Counter",
+      "price": "£14",
+      "cadence": "每月",
+      "tagline": "单一门店，基础过敏原矩阵",
+      "features": [
+        "1 家门店 · 最多 40 道菜",
+        "6 道示例菜与 8 类过敏原矩阵全部可编辑",
+        "菜单摘要导出与本机保存",
+        "邮件支持（1 个工作日内）"
+      ],
+      "cta": "选择 Counter",
+      "highlighted": false
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "price": "£29",
+      "cadence": "每月",
+      "tagline": "繁忙后厨与多班次团队",
+      "features": [
+        "1 家门店 · 最多 120 道菜",
+        "多班次共享与修改记录",
+        "员工培训视图与交接摘要",
+        "优先邮件与电话支持"
+      ],
+      "cta": "选择 Kitchen",
+      "highlighted": true
+    },
+    {
+      "id": "group",
+      "name": "Group",
+      "price": "£59",
+      "cadence": "每月",
+      "tagline": "多门店品牌与中央厨房",
+      "features": [
+        "最多 5 家门店 · 不限菜品",
+        "中央菜单与门店差异对照",
+        "跨店过敏原汇总与导出",
+        "专属上线顾问"
+      ],
+      "cta": "选择 Group",
+      "highlighted": false
+    }
+  ]
+}

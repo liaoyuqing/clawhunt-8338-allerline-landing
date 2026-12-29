@@ -1,0 +1,15 @@
+{
+  "lighthouseVersion": "12.8.2",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "performanceScore": 98,
+  "lcpMs": 1894.7,
+  "cls": 0,
+  "tbtMs": 0,
+  "fcpMs": 1873.20225,
+  "speedIndexMs": 1873.20225,
+  "longTasksMs": [
+    1049,
+    56
+  ]
+}

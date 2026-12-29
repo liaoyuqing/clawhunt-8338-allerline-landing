@@ -1,0 +1,25 @@
+{
+  "command": "npm test -- --reporter=json",
+  "exitCode": 0,
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "success": true,
+  "requiredAssertions": [
+    "初始矩阵：总数 17，gluten 列 4，milk 列 5",
+    "toggleCell 两次往返恢复初始",
+    "Risotto 徽标：无麸质✓ / 无乳✗ / 无坚果✓",
+    "exportSummary 恰 6 行且首行为 Scones: gluten, eggs, milk",
+    "serialize/parse 往返一致",
+    "reset 恢复初始矩阵与 Scones"
+  ],
+  "passedAssertions": [
+    "初始矩阵：总数 17，gluten 列 4，milk 列 5",
+    "toggleCell 两次往返恢复初始",
+    "Risotto 徽标：无麸质✓ / 无乳✗ / 无坚果✓",
+    "exportSummary 恰 6 行且首行为 Scones: gluten, eggs, milk",
+    "serialize/parse 往返一致",
+    "reset 恢复初始矩阵与 Scones"
+  ],
+  "failedTitles": []
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "allerline.design-tokens.v1",
+  "description": "参考实现使用的颜色、字体、字号、圆角、间距与断点；CSS 变量与 src/styles.css 保持一致。",
+  "color": {
+    "bg": "#FBF7EF",
+    "surface": "#FFFFFF",
+    "surfaceWarm": "#F4EDE0",
+    "surfaceSoft": "#F8F3E8",
+    "ink": "#1F2A24",
+    "inkSoft": "#4E5A52",
+    "forest": "#173C2E",
+    "forestDeep": "#0F2A20",
+    "moss": "#3F6B52",
+    "terracotta": "#A8492A",
+    "terracottaSoft": "#F7E4D8",
+    "gold": "#D9A441",
+    "line": "#DED3BF",
+    "lineStrong": "#C9BBA2",
+    "passBg": "#E3F0E5",
+    "passInk": "#14532D",
+    "failBg": "#FBE6DC",
+    "failInk": "#8A2F15",
+    "focus": "#1D4ED8",
+    "cream": "#FBF7EF",
+    "creamSoft": "#CBD9CF"
+  },
+  "font": {
+    "display": "Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, serif",
+    "body": "system-ui, -apple-system, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
+  "typeScale": {
+    "h1": "clamp(2.45rem, 5.2vw, 4.1rem)",
+    "h2": "clamp(1.95rem, 3.4vw, 2.85rem)",
+    "h3": "1.3rem",
+    "lead": "1.125rem",
+    "body": "1rem",
+    "small": "0.875rem"
+  },
+  "layout": {
+    "containerMax": "1120px",
+    "sectionPaddingY": "clamp(56px, 8vw, 104px)",
+    "gap": "clamp(20px, 3vw, 32px)",
+    "headerNavHideAt": "700px"
+  },
+  "radius": {
+    "sm": "8px",
+    "md": "14px",
+    "lg": "22px",
+    "xl": "28px",
+    "pill": "999px"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "tablet",
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "a11y": {
+    "bodyTextContrastMin": 4.5,
+    "focusRingWidth": "3px",
+    "focusRingColor": "#1D4ED8",
+    "focusRingOffset": "2px"
+  },
+  "performanceBudget": {
+    "firstScreenJsGzipMaxKb": 45,
+    "lighthousePerformanceMin": 90,
+    "lcpMsMax": 2500,
+    "clsMax": 0.1
+  }
+}

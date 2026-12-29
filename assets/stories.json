@@ -1,0 +1,30 @@
+{
+  "schema": "allerline.stories.v1",
+  "note": "以下店名、角色与评价均为本次虚构的示例文案，不代表真实客户或真实人物。",
+  "stories": [
+    {
+      "id": "bracken",
+      "quote": "换班前点一下，过敏原表就同步到前台。我们再也不靠记忆回答顾客了。",
+      "source": "Bracken Lane Café",
+      "role": "店长",
+      "city": "Bristol",
+      "fictional": true
+    },
+    {
+      "id": "fern",
+      "quote": "矩阵让新员工培训少了半小时。菜单一改，所有人都看到同一份答案。",
+      "source": "Fern & Flour",
+      "role": "主理人",
+      "city": "Bath",
+      "fictional": true
+    },
+    {
+      "id": "harbour",
+      "quote": "周五晚市前核查一遍，哪些菜含坚果、含麸质，一眼就能说清。",
+      "source": "Harbour Slice",
+      "role": "运营负责人",
+      "city": "Plymouth",
+      "fictional": true
+    }
+  ]
+}

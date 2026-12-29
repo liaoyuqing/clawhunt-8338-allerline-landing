@@ -1,0 +1,106 @@
+{
+  "schema": "allerline.menu.v1",
+  "title": "Allerline 示例菜单：6 道菜 × 8 种过敏原",
+  "note": "全部为虚构示例数据，不是真实配方，不构成食品或医疗建议。",
+  "allergens": [
+    "gluten",
+    "eggs",
+    "milk",
+    "crustaceans",
+    "fish",
+    "soya",
+    "nuts",
+    "sesame"
+  ],
+  "dishes": [
+    {
+      "id": "scones",
+      "name": "Scones",
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk"
+      ]
+    },
+    {
+      "id": "tomato-basil-soup",
+      "name": "Tomato & Basil Soup",
+      "allergens": [
+        "gluten",
+        "milk"
+      ]
+    },
+    {
+      "id": "smoked-haddock-chowder",
+      "name": "Smoked Haddock Chowder",
+      "allergens": [
+        "crustaceans",
+        "fish",
+        "milk",
+        "gluten"
+      ]
+    },
+    {
+      "id": "wild-mushroom-risotto",
+      "name": "Wild Mushroom Risotto",
+      "allergens": [
+        "milk",
+        "soya"
+      ]
+    },
+    {
+      "id": "lemon-polenta-cake",
+      "name": "Lemon Polenta Cake",
+      "allergens": [
+        "eggs",
+        "milk",
+        "nuts"
+      ]
+    },
+    {
+      "id": "sesame-flatbread",
+      "name": "Sesame Flatbread",
+      "allergens": [
+        "gluten",
+        "sesame",
+        "soya"
+      ]
+    }
+  ],
+  "initialCounts": {
+    "total": 17,
+    "byAllergen": {
+      "gluten": 4,
+      "eggs": 2,
+      "milk": 5,
+      "crustaceans": 1,
+      "fish": 1,
+      "soya": 2,
+      "nuts": 1,
+      "sesame": 1
+    },
+    "rows": {
+      "scones": 3,
+      "tomato-basil-soup": 2,
+      "smoked-haddock-chowder": 4,
+      "wild-mushroom-risotto": 2,
+      "lemon-polenta-cake": 3,
+      "sesame-flatbread": 3
+    }
+  },
+  "badges": {
+    "glutenFree": "无麸质",
+    "dairyFree": "无乳",
+    "nutFree": "无坚果",
+    "symbols": {
+      "free": "✓",
+      "contains": "✗",
+      "cellContains": "✓",
+      "cellFree": "—"
+    }
+  },
+  "displayRules": {
+    "detailOrder": "按 allergens 列顺序输出，中文顿号分隔",
+    "summaryOrder": "按 dishes 顺序输出 6 行，英文逗号加空格分隔；无过敏原写 none"
+  }
+}

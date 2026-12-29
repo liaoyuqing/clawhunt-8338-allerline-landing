@@ -1,0 +1,16 @@
+PASS V1 [visual] page fit: desktop=true (1440/1440), tablet=true (820/820), mobile=true (390/390); 390 matrix-scroll 310→920px overflowX=auto scrollable=true
+PASS V2 [visual] visible text nodes checked=232 (normal 204), min normal contrast=4.94:1, failures=0
+PASS V3 [visual] h1 count=1, headings=13, sequence=h1→h2→h3→h3→h3→h2→h3→h2→h3→h3→h3→h2→h2, skips=0
+PASS V4 [visual] dish button (Scones): tab presses=12, focus-visible=true, outline=3px solid rgb(29, 78, 216); cell button (Scones × gluten): tab presses=1, focus-visible=true, outline=3px solid rgb(29, 78, 216)
+PASS V5 [visual] cells ✓=17 / —=31, aria-pressed+label consistent=48/48, badges=[无麸质✗, 无乳✗, 无坚果✓]
+PASS F1 [functional] grid=6×8 (48 cells), total=17, gluten=4, milk=5, selected=Scones, detail=含：gluten、eggs、milk, badges=无麸质✗ / 无乳✗ / 无坚果✓
+PASS F2 [functional] after 1st click: row=2, nuts col=0, total=16, badge=无坚果✓; after 2nd click: row=3, nuts col=1, total=17, badge=无坚果✗
+PASS F3 [functional] Risotto detail=含：milk、soya, badges=无麸质✓ / 无乳✗ / 无坚果✓; Enter→Scones, Space→Wild Mushroom Risotto
+PASS F4 [functional] summary before=Scones: gluten, eggs, milk (6 lines); after unchecking Scones·gluten: gluten col=3, Scones row=2, total=16, badge=无麸质✓, summary line 1=Scones: eggs, milk
+PASS F5 [functional] localStorage key stored=true; after reload: total=16, selected=Lemon Polenta Cake, nuts col=0; after reset: total=17, selected=Scones, key=null, summary hidden=true; after 2nd reload: total=17, selected=Scones
+PASS Q1 [quantitative] npm run build EXIT=0; dist/index.html=16800 bytes; dist files=4 (build script runs tsc --noEmit before vite build)
+PASS Q2 [quantitative] npm test EXIT=0; vitest passed=11/11, failed=0, report=true; required assertions found 6/6; failed titles=0
+PASS Q3 [quantitative] 3 viewport sequences (load/toggle/select/export/reload/reset) → console errors=0, page errors=0, failed requests=0
+PASS Q4 [quantitative] Lighthouse 12.8.2 mobile simulated throttling: performance=98, LCP=1894.7ms, CLS=0, TBT=0ms, FCP=1873.20225ms, longTasks=[1049,56]
+PASS Q5 [quantitative] first-screen JS=10171 bytes gzip (9.93 KB) from 1 asset(s); runtime deps=vanjs-core; banned declared=0; dist JS files scanned=1 (23610 bytes), runtime marker hits=0; checks.json items=15, per-item commands=15
+SUMMARY pass=15 fail=0 total=15

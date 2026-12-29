@@ -1,0 +1,859 @@
+{
+  "runner": "rubric/run-checks.mjs",
+  "rubric": "rubric/checks.json",
+  "generatedAt": "2026-12-29T16:41:44.107Z",
+  "node": "v22.22.2",
+  "platform": "win32",
+  "chromium": "chromium-1260",
+  "overall": "pass",
+  "passed": 15,
+  "failed": 0,
+  "total": 15,
+  "checks": [
+    {
+      "id": "V1",
+      "category": "visual",
+      "condition": "在 1440×900、820×1180、390×844 三个视口下，页面自身无横向滚动条（documentElement 与 body 的 scrollWidth ≤ clientWidth）；390px 下仅过敏原矩阵容器可横向滚动（scrollWidth > clientWidth 且 computed overflow-x 为 auto 或 scroll），且该容器可键盘聚焦并带有说明文字。",
+      "expected": "PASS V1；报告显示 desktop=True、tablet=True、mobile=True，390px matrix-scroll scrollable=True 且 overflow-x=auto。",
+      "status": "pass",
+      "actual": "page fit: desktop=true (1440/1440), tablet=true (820/820), mobile=true (390/390); 390 matrix-scroll 310→920px overflowX=auto scrollable=true",
+      "measured": {
+        "desktop": {
+          "viewport": "1440x900",
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "pageHeight": 5054,
+          "fits": true
+        },
+        "tablet": {
+          "viewport": "820x1180",
+          "scrollWidth": 820,
+          "clientWidth": 820,
+          "bodyScrollWidth": 820,
+          "innerWidth": 820,
+          "innerHeight": 1180,
+          "pageHeight": 5416,
+          "fits": true
+        },
+        "mobile": {
+          "viewport": "390x844",
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "bodyScrollWidth": 390,
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "pageHeight": 6985,
+          "fits": true
+        },
+        "matrixScroll": {
+          "scrollWidth": 920,
+          "clientWidth": 310,
+          "overflowX": "auto",
+          "scrollable": true,
+          "focusableRegion": true
+        }
+      }
+    },
+    {
+      "id": "V2",
+      "category": "visual",
+      "condition": "所有可见正文文本与其实际背景的对比度 ≥ 4.5:1（大字按 WCAG 大文本阈值 ≥ 3:1）；按钮、表头、列计数、徽标与页脚文字同样纳入；失败数为 0。",
+      "expected": "PASS V2；可见文本节点全部检查，failures=0，min normal contrast ≥ 4.5:1。",
+      "status": "pass",
+      "actual": "visible text nodes checked=232 (normal 204), min normal contrast=4.94:1, failures=0",
+      "measured": {
+        "textNodesChecked": 232,
+        "normalTextCount": 204,
+        "minNormalContrast": 4.94,
+        "failures": []
+      }
+    },
+    {
+      "id": "V3",
+      "category": "visual",
+      "condition": "页面恰有一个 h1，且它是 DOM 中第一个标题；h1→h2→h3 的层级不跳级（相邻标题层级增量 ≤ 1），并至少存在一个 h2。",
+      "expected": "PASS V3；h1 count=1，sequence 以 h1 开头并包含 h2，skips=0。",
+      "status": "pass",
+      "actual": "h1 count=1, headings=13, sequence=h1→h2→h3→h3→h3→h2→h3→h2→h3→h3→h3→h2→h2, skips=0",
+      "measured": {
+        "h1Count": 1,
+        "firstIsH1": true,
+        "headings": [
+          {
+            "level": 1,
+            "text": "每一道菜，每一种过敏原，都一目了然。"
+          },
+          {
+            "level": 2,
+            "text": "把过敏原管理，变成每天顺手的小事。"
+          },
+          {
+            "level": 3,
+            "text": "一处维护，处处同步"
+          },
+          {
+            "level": 3,
+            "text": "30 秒完成一次核查"
+          },
+          {
+            "level": 3,
+            "text": "可审计的过敏原记录"
+          },
+          {
+            "level": 2,
+            "text": "过敏原矩阵，点一下就能改。"
+          },
+          {
+            "level": 3,
+            "text": "Allerline 示例菜单"
+          },
+          {
+            "level": 2,
+            "text": "按门店规模选择，随时可以调整。"
+          },
+          {
+            "level": 3,
+            "text": "Counter"
+          },
+          {
+            "level": 3,
+            "text": "Kitchen"
+          },
+          {
+            "level": 3,
+            "text": "Group"
+          },
+          {
+            "level": 2,
+            "text": "前厅与后厨，终于说的是同一份菜单。"
+          },
+          {
+            "level": 2,
+            "text": "把过敏原问题，留在顾客开口之前。"
+          }
+        ],
+        "skips": []
+      }
+    },
+    {
+      "id": "V4",
+      "category": "visual",
+      "condition": "仅用键盘 Tab 可以到达菜名按钮（Scones）与矩阵单元格按钮（Scones × gluten）；两者获得 :focus-visible 时焦点环可见：outline-style 非 none、outline-width ≥ 2px、outline-color 非透明。",
+      "expected": "PASS V4；两个目标均由 Tab 到达（presses>0）且 focus-visible=True、outline-width ≥ 2px、outline-style=solid。",
+      "status": "pass",
+      "actual": "dish button (Scones): tab presses=12, focus-visible=true, outline=3px solid rgb(29, 78, 216); cell button (Scones × gluten): tab presses=1, focus-visible=true, outline=3px solid rgb(29, 78, 216)",
+      "measured": [
+        {
+          "name": "dish button (Scones)",
+          "presses": 12,
+          "visible": true,
+          "activeMatches": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "tag": "BUTTON",
+          "text": "Scones"
+        },
+        {
+          "name": "cell button (Scones × gluten)",
+          "presses": 1,
+          "visible": true,
+          "activeMatches": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "tag": "BUTTON",
+          "text": "✓"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "category": "visual",
+      "condition": "「含/不含」与三枚徽标不只靠颜色区分：48 个单元格中 17 个含的格显示「✓」且 aria-pressed=true、aria-label 以「，当前：含」结尾；31 个不含的格显示「—」且 aria-pressed=false、aria-label 以「，当前：不含」结尾；48 个单元格全部符合「<菜名> 含 <过敏原>，当前：含/不含」的 aria-label 格式；徽标文本分别为「无麸质✓/✗」「无乳✓/✗」「无坚果✓/✗」（文字+符号）。",
+      "expected": "PASS V5；✓=17、—=31、aria-pressed+label 一致=48/48，badges 为 3 个「文字+符号」文本。",
+      "status": "pass",
+      "actual": "cells ✓=17 / —=31, aria-pressed+label consistent=48/48, badges=[无麸质✗, 无乳✗, 无坚果✓]",
+      "measured": {
+        "totalCells": 48,
+        "checkCells": 17,
+        "dashCells": 31,
+        "onPressedAndLabeled": 17,
+        "offPressedAndLabeled": 31,
+        "fullyLabeled": 48,
+        "badges": [
+          "无麸质✗",
+          "无乳✗",
+          "无坚果✓"
+        ]
+      }
+    },
+    {
+      "id": "F1",
+      "category": "functional",
+      "condition": "初次加载（无 localStorage）：矩阵为 6 行 × 8 列共 48 个可切换单元格；菜单总计 17；gluten 列计数 4、milk 列计数 5；默认选中 Scones，明细为「含：gluten、eggs、milk」，徽标为「无麸质✗」「无乳✗」「无坚果✓」（data-pass 依次 false/false/true）。",
+      "expected": "PASS F1；grid=6×8 (48 cells), total=17, gluten=4, milk=5, detail=「含：gluten、eggs、milk」, badges=「无麸质✗ / 无乳✗ / 无坚果✓」。",
+      "status": "pass",
+      "actual": "grid=6×8 (48 cells), total=17, gluten=4, milk=5, selected=Scones, detail=含：gluten、eggs、milk, badges=无麸质✗ / 无乳✗ / 无坚果✓",
+      "measured": {
+        "rows": 6,
+        "cols": 8,
+        "cells": 48,
+        "state": {
+          "total": "17",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Scones"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✗",
+              "pass": "false"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Scones",
+          "detailContains": "含：gluten、eggs、milk"
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "category": "functional",
+      "condition": "选中 Lemon Polenta Cake 后点击其 nuts 单元格：该行合计 2、nuts 列计数 0、菜单总计 16、无坚果徽标变为「无坚果✓」；再次点击同一格恢复该行 3、nuts 列 1、菜单总计 17、徽标恢复「无坚果✗」。",
+      "expected": "PASS F2；第 1 次点击后 row=2、nuts col=0、total=16、badge=「无坚果✓」；第 2 次后 row=3、nuts col=1、total=17。",
+      "status": "pass",
+      "actual": "after 1st click: row=2, nuts col=0, total=16, badge=无坚果✓; after 2nd click: row=3, nuts col=1, total=17, badge=无坚果✗",
+      "measured": {
+        "off": {
+          "total": "16",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "0",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "2",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Lemon Polenta Cake"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✓",
+              "pass": "true"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Lemon Polenta Cake",
+          "detailContains": "含：eggs、milk"
+        },
+        "back": {
+          "total": "17",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Lemon Polenta Cake"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✓",
+              "pass": "true"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✗",
+              "pass": "false"
+            }
+          },
+          "detailDish": "Lemon Polenta Cake",
+          "detailContains": "含：eggs、milk、nuts"
+        }
+      }
+    },
+    {
+      "id": "F3",
+      "category": "functional",
+      "condition": "点击选中 Wild Mushroom Risotto：明细为「含：milk、soya」，徽标为「无麸质✓」「无乳✗」「无坚果✓」（data-pass true/false/true）；焦点在菜名按钮上时按 Enter 可选中 Scones，在 Risotto 菜名按钮上按 Space 可选中 Wild Mushroom Risotto。",
+      "expected": "PASS F3；Risotto detail=「含：milk、soya」，徽标「无麸质✓ / 无乳✗ / 无坚果✓」；Enter→Scones、Space→Wild Mushroom Risotto。",
+      "status": "pass",
+      "actual": "Risotto detail=含：milk、soya, badges=无麸质✓ / 无乳✗ / 无坚果✓; Enter→Scones, Space→Wild Mushroom Risotto",
+      "measured": {
+        "selectedByClick": {
+          "total": "17",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Wild Mushroom Risotto"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✓",
+              "pass": "true"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Wild Mushroom Risotto",
+          "detailContains": "含：milk、soya"
+        },
+        "afterEnter": {
+          "total": "17",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Scones"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✗",
+              "pass": "false"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Scones",
+          "detailContains": "含：gluten、eggs、milk"
+        },
+        "afterSpace": {
+          "total": "17",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Wild Mushroom Risotto"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✓",
+              "pass": "true"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Wild Mushroom Risotto",
+          "detailContains": "含：milk、soya"
+        }
+      }
+    },
+    {
+      "id": "F4",
+      "category": "functional",
+      "condition": "点击「导出菜单摘要」后显示 6 行文本，首行为「Scones: gluten, eggs, milk」；取消 Scones 的 gluten 后：gluten 列计数 3、Scones 行合计 2、菜单总计 16、无麸质徽标变「无麸质✓」、明细变「含：eggs、milk」，且已显示的摘要首行同步变为「Scones: eggs, milk」（仍为 6 行）。",
+      "expected": "PASS F4；before 首行「Scones: gluten, eggs, milk」；after 首行「Scones: eggs, milk」，gluten col=3、Scones row=2、total=16、badge=「无麸质✓」。",
+      "status": "pass",
+      "actual": "summary before=Scones: gluten, eggs, milk (6 lines); after unchecking Scones·gluten: gluten col=3, Scones row=2, total=16, badge=无麸质✓, summary line 1=Scones: eggs, milk",
+      "measured": {
+        "beforeLines": [
+          "Scones: gluten, eggs, milk",
+          "Tomato & Basil Soup: gluten, milk",
+          "Smoked Haddock Chowder: gluten, milk, crustaceans, fish",
+          "Wild Mushroom Risotto: milk, soya",
+          "Lemon Polenta Cake: eggs, milk, nuts",
+          "Sesame Flatbread: gluten, soya, sesame"
+        ],
+        "afterLines": [
+          "Scones: eggs, milk",
+          "Tomato & Basil Soup: gluten, milk",
+          "Smoked Haddock Chowder: gluten, milk, crustaceans, fish",
+          "Wild Mushroom Risotto: milk, soya",
+          "Lemon Polenta Cake: eggs, milk, nuts",
+          "Sesame Flatbread: gluten, soya, sesame"
+        ],
+        "state": {
+          "total": "16",
+          "cols": {
+            "gluten": "3",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "2",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Scones"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✓",
+              "pass": "true"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Scones",
+          "detailContains": "含：eggs、milk"
+        }
+      }
+    },
+    {
+      "id": "F5",
+      "category": "functional",
+      "condition": "选中 Lemon Polenta Cake 并取消其 nuts 后：localStorage 键「allerline-matrix」存在，且记录 version=1、selected=lemon-polenta-cake、nuts=false；刷新页面后保持总计 16、Polenta 行合计 2、nuts 列计数 0、明细 Lemon Polenta Cake、无坚果✓；点击「重置矩阵」后回到总计 17、Scones、明细「含：gluten、eggs、milk」，该键被移除，摘要区域隐藏；再次刷新仍为 17 与 Scones。",
+      "expected": "PASS F5；stored=True；刷新后 total=16、selected=Lemon Polenta Cake、nuts col=0；重置后 total=17、selected=Scones、key=null、summary hidden=True；二次刷新仍为 17 与 Scones。",
+      "status": "pass",
+      "actual": "localStorage key stored=true; after reload: total=16, selected=Lemon Polenta Cake, nuts col=0; after reset: total=17, selected=Scones, key=null, summary hidden=true; after 2nd reload: total=17, selected=Scones",
+      "measured": {
+        "stored": {
+          "version": 1,
+          "matrix": {
+            "scones": {
+              "gluten": true,
+              "eggs": true,
+              "milk": true,
+              "crustaceans": false,
+              "fish": false,
+              "soya": false,
+              "nuts": false,
+              "sesame": false
+            },
+            "tomato-basil-soup": {
+              "gluten": true,
+              "eggs": false,
+              "milk": true,
+              "crustaceans": false,
+              "fish": false,
+              "soya": false,
+              "nuts": false,
+              "sesame": false
+            },
+            "smoked-haddock-chowder": {
+              "gluten": true,
+              "eggs": false,
+              "milk": true,
+              "crustaceans": true,
+              "fish": true,
+              "soya": false,
+              "nuts": false,
+              "sesame": false
+            },
+            "wild-mushroom-risotto": {
+              "gluten": false,
+              "eggs": false,
+              "milk": true,
+              "crustaceans": false,
+              "fish": false,
+              "soya": true,
+              "nuts": false,
+              "sesame": false
+            },
+            "lemon-polenta-cake": {
+              "gluten": false,
+              "eggs": true,
+              "milk": true,
+              "crustaceans": false,
+              "fish": false,
+              "soya": false,
+              "nuts": false,
+              "sesame": false
+            },
+            "sesame-flatbread": {
+              "gluten": true,
+              "eggs": false,
+              "milk": false,
+              "crustaceans": false,
+              "fish": false,
+              "soya": true,
+              "nuts": false,
+              "sesame": true
+            }
+          },
+          "selected": "lemon-polenta-cake"
+        },
+        "reloaded": {
+          "total": "16",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "0",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "2",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Lemon Polenta Cake"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✓",
+              "pass": "true"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Lemon Polenta Cake",
+          "detailContains": "含：eggs、milk"
+        },
+        "afterReset": {
+          "total": "17",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Scones"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✗",
+              "pass": "false"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Scones",
+          "detailContains": "含：gluten、eggs、milk"
+        },
+        "storageAfterReset": null,
+        "summaryHiddenAfterReset": true,
+        "afterSecondReload": {
+          "total": "17",
+          "cols": {
+            "gluten": "4",
+            "eggs": "2",
+            "milk": "5",
+            "crustaceans": "1",
+            "fish": "1",
+            "soya": "2",
+            "nuts": "1",
+            "sesame": "1"
+          },
+          "rows": {
+            "scones": "3",
+            "tomato-basil-soup": "2",
+            "smoked-haddock-chowder": "4",
+            "wild-mushroom-risotto": "2",
+            "lemon-polenta-cake": "3",
+            "sesame-flatbread": "3"
+          },
+          "selected": [
+            "Scones"
+          ],
+          "badges": {
+            "gluten-free": {
+              "text": "无麸质✗",
+              "pass": "false"
+            },
+            "dairy-free": {
+              "text": "无乳✗",
+              "pass": "false"
+            },
+            "nut-free": {
+              "text": "无坚果✓",
+              "pass": "true"
+            }
+          },
+          "detailDish": "Scones",
+          "detailContains": "含：gluten、eggs、milk"
+        }
+      }
+    },
+    {
+      "id": "Q1",
+      "category": "quantitative",
+      "condition": "在 reference/ 下执行 npm run build：退出码 0，且产出非空的 dist/index.html（构建脚本先执行 tsc --noEmit 类型检查，再执行 vite build）。",
+      "expected": "PASS Q1；npm run build EXIT=0；dist/index.html 存在且非空；dist 文件数 > 0。",
+      "status": "pass",
+      "actual": "npm run build EXIT=0; dist/index.html=16800 bytes; dist files=4 (build script runs tsc --noEmit before vite build)",
+      "measured": {
+        "exitCode": 0,
+        "distIndexExists": true,
+        "distIndexBytes": 16800,
+        "distFiles": 4,
+        "outputTail": [
+          "✓ 14 modules transformed.",
+          "rendering chunks...",
+          "computing gzip size...",
+          "dist/index.html                 16.80 kB │ gzip:  5.34 kB",
+          "dist/assets/index-Cf_rHEU0.css  21.29 kB │ gzip:  4.86 kB",
+          "dist/assets/index-CZaIUtUe.js   26.14 kB │ gzip: 10.18 kB",
+          "✓ built in 500ms",
+          "npm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "category": "quantitative",
+      "condition": "执行 npm test（vitest run）：退出码 0，测试全过且失败 0；通过用例包含对 matrix.ts 的六类断言：初始 17/gluten 4/milk 5、toggleCell 两次往返恢复初始、Risotto 徽标 true/false/true、exportSummary 恰 6 行且首行「Scones: gluten, eggs, milk」、serialize/parse 往返一致、reset 恢复初始。",
+      "expected": "PASS Q2；npm test EXIT=0；passed=11/11、failed=0；six required assertions found 6/6。",
+      "status": "pass",
+      "actual": "npm test EXIT=0; vitest passed=11/11, failed=0, report=true; required assertions found 6/6; failed titles=0",
+      "measured": {
+        "exitCode": 0,
+        "reportFound": true,
+        "success": true,
+        "numTotal": 11,
+        "numPassed": 11,
+        "numFailed": 0,
+        "passedTitles": [
+          "初始矩阵：总数 17，gluten 列 4，milk 列 5",
+          "初始明细：Scones 含 gluten、eggs、milk，徽标 false/false/true",
+          "toggleCell 两次往返恢复初始",
+          "Polenta nuts 切换后行 2、nuts 列 0、总 16、无坚果✓，再点恢复 17",
+          "Risotto 徽标：无麸质✓ / 无乳✗ / 无坚果✓",
+          "取消 Scones 的 gluten：gluten 列 3、该行 2、无麸质✓，摘要首行更新",
+          "exportSummary 恰 6 行且首行为 Scones: gluten, eggs, milk",
+          "serialize/parse 往返一致",
+          "parse 对非法输入回退初始状态",
+          "reset 恢复初始矩阵与 Scones",
+          "assets 数据与代码初始矩阵一致：列顺序、菜名与初始计数"
+        ],
+        "failedTitles": [],
+        "stderr": "npm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> allerline-reference@1.0.0 test\n> vitest run --reporter=json --outputFile=E:\\Temp\\allerline-vitest-31416.json\n\nJSON report written to E:/Temp/allerline-vitest-31416.json\n",
+        "missingAssertions": []
+      }
+    },
+    {
+      "id": "Q3",
+      "category": "quantitative",
+      "condition": "在 1440×900、820×1180、390×844 三个视口分别执行：加载 → 点击 Polenta nuts → 选中 Risotto → 点击导出 → 取消 Scones gluten → 刷新 → 点击重置；浏览器控制台 error 数为 0、未捕获页面 error 数为 0。",
+      "expected": "PASS Q3；3 个视口序列，console errors=0、page errors=0（附加观测 failed requests=0）。",
+      "status": "pass",
+      "actual": "3 viewport sequences (load/toggle/select/export/reload/reset) → console errors=0, page errors=0, failed requests=0",
+      "measured": {
+        "sequences": 3,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": []
+      }
+    },
+    {
+      "id": "Q4",
+      "category": "quantitative",
+      "condition": "对构建产物运行 Lighthouse（Chromium，mobile，simulated throttling，仅 performance 类别）：性能得分 ≥ 90，CLS < 0.1，LCP < 2.5 s。",
+      "expected": "PASS Q4；Lighthouse mobile：performance ≥ 90、LCP < 2500ms、CLS < 0.1。",
+      "status": "pass",
+      "actual": "Lighthouse 12.8.2 mobile simulated throttling: performance=98, LCP=1894.7ms, CLS=0, TBT=0ms, FCP=1873.20225ms, longTasks=[1049,56]",
+      "measured": {
+        "lighthouseVersion": "12.8.2",
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "performanceScore": 98,
+        "lcpMs": 1894.7,
+        "cls": 0,
+        "tbtMs": 0,
+        "fcpMs": 1873.20225,
+        "speedIndexMs": 1873.20225,
+        "longTasksMs": [
+          1049,
+          56
+        ]
+      }
+    },
+    {
+      "id": "Q5",
+      "category": "quantitative",
+      "condition": "首屏 JS（dist/index.html 中 <script src> 与 rel=modulepreload 引用的 JS 文件，gzip 后合计）≤ 45 KB（46080 字节）；运行期依赖仅 vanjs-core，package.json 的依赖/开发依赖与 dist 全部 JS 不含 react、vue、svelte、solid、lit、preact、alpine、mithril、angular、qwik、ember、aurelia、backbone、hyperapp、htmx、elm、marko、stencil 等禁用运行时（声明 0、标记命中 0）；rubric/checks.json 含 15 条，每条 command 均为「npm run checks -- --id <ID>」，可逐条执行并输出 PASS/FAIL 与实测值。",
+      "expected": "PASS Q5；首屏 JS gzip ≤ 46080 bytes（约 9 KB 量级）、banned declared=0、runtime marker hits=0、checks.json items=15 且 15/15 有条目命令。",
+      "status": "pass",
+      "actual": "first-screen JS=10171 bytes gzip (9.93 KB) from 1 asset(s); runtime deps=vanjs-core; banned declared=0; dist JS files scanned=1 (23610 bytes), runtime marker hits=0; checks.json items=15, per-item commands=15",
+      "measured": {
+        "firstScreen": [
+          {
+            "ref": "./assets/index-CZaIUtUe.js",
+            "file": "reference/dist/assets/index-CZaIUtUe.js",
+            "rawBytes": 26137,
+            "gzipBytes": 10171
+          }
+        ],
+        "firstScreenRaw": 26137,
+        "firstScreenGzip": 10171,
+        "firstScreenGzipKb": 9.93,
+        "budgetBytes": 46080,
+        "runtimeDeps": [
+          "vanjs-core"
+        ],
+        "bannedDeclared": [],
+        "jsFilesScanned": 1,
+        "markerHits": [],
+        "checksJsonItems": 15,
+        "checksItemsOk": true
+      }
+    }
+  ]
+}

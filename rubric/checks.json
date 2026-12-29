@@ -1,0 +1,150 @@
+{
+  "schema": "allerline.rubric.checks.v1",
+  "title": "Allerline SaaS 落地页 · 验收 rubric（视觉 5 + 功能 5 + 定量 5 = 15 条）",
+  "note": "每条均为二元（是/否）判定；命令在 reference/ 目录执行（先 npm ci）。默认 npm run checks 全量执行并写 evidence/；--id 只跑指定条目并只打印结果。退出码 0 = 所选条目全部达标。",
+  "categories": {
+    "visual": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "functional": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "quantitative": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ]
+  },
+  "items": [
+    {
+      "id": "V1",
+      "category": "visual",
+      "condition": "在 1440×900、820×1180、390×844 三个视口下，页面自身无横向滚动条（documentElement 与 body 的 scrollWidth ≤ clientWidth）；390px 下仅过敏原矩阵容器可横向滚动（scrollWidth > clientWidth 且 computed overflow-x 为 auto 或 scroll），且该容器可键盘聚焦并带有说明文字。",
+      "how": "Playwright 用三个视口分别新建上下文打开构建产物，读取 documentElement/body 的 scrollWidth 与 clientWidth；390px 读取 [data-testid=matrix-scroll] 的 scrollWidth、clientWidth、computed overflow-x、tabIndex 与 role/aria-label。",
+      "command": "npm run checks -- --id V1",
+      "expected": "PASS V1；报告显示 desktop=True、tablet=True、mobile=True，390px matrix-scroll scrollable=True 且 overflow-x=auto。"
+    },
+    {
+      "id": "V2",
+      "category": "visual",
+      "condition": "所有可见正文文本与其实际背景的对比度 ≥ 4.5:1（大字按 WCAG 大文本阈值 ≥ 3:1）；按钮、表头、列计数、徽标与页脚文字同样纳入；失败数为 0。",
+      "how": "遍历 body 内可见文本节点，沿祖先叠加 background-color 计算 WCAG 相对亮度对比度（字号 ≥24px，或 ≥18.66px 且字重 ≥700，按 3:1），输出检查节点数、最小普通文本对比度与失败列表。",
+      "command": "npm run checks -- --id V2",
+      "expected": "PASS V2；可见文本节点全部检查，failures=0，min normal contrast ≥ 4.5:1。"
+    },
+    {
+      "id": "V3",
+      "category": "visual",
+      "condition": "页面恰有一个 h1，且它是 DOM 中第一个标题；h1→h2→h3 的层级不跳级（相邻标题层级增量 ≤ 1），并至少存在一个 h2。",
+      "how": "在渲染后的 DOM 中按顺序收集 h1–h6 的层级与文本，统计 h1 数量并检查相邻层级是否跳级。",
+      "command": "npm run checks -- --id V3",
+      "expected": "PASS V3；h1 count=1，sequence 以 h1 开头并包含 h2，skips=0。"
+    },
+    {
+      "id": "V4",
+      "category": "visual",
+      "condition": "仅用键盘 Tab 可以到达菜名按钮（Scones）与矩阵单元格按钮（Scones × gluten）；两者获得 :focus-visible 时焦点环可见：outline-style 非 none、outline-width ≥ 2px、outline-color 非透明。",
+      "how": "Playwright 从页面顶部连续按 Tab，记录到达 [data-dish-select=scones] 与 [data-cell][data-dish=scones][data-allergen=gluten] 的按键次数，读取 activeElement 的 :focus-visible 状态与 computed outline。",
+      "command": "npm run checks -- --id V4",
+      "expected": "PASS V4；两个目标均由 Tab 到达（presses>0）且 focus-visible=True、outline-width ≥ 2px、outline-style=solid。"
+    },
+    {
+      "id": "V5",
+      "category": "visual",
+      "condition": "「含/不含」与三枚徽标不只靠颜色区分：48 个单元格中 17 个含的格显示「✓」且 aria-pressed=true、aria-label 以「，当前：含」结尾；31 个不含的格显示「—」且 aria-pressed=false、aria-label 以「，当前：不含」结尾；48 个单元格全部符合「<菜名> 含 <过敏原>，当前：含/不含」的 aria-label 格式；徽标文本分别为「无麸质✓/✗」「无乳✓/✗」「无坚果✓/✗」（文字+符号）。",
+      "how": "读取所有 [data-cell] 的 textContent、aria-pressed、aria-label 与所有 [data-badge] 的 textContent，按初始状态计数核对。",
+      "command": "npm run checks -- --id V5",
+      "expected": "PASS V5；✓=17、—=31、aria-pressed+label 一致=48/48，badges 为 3 个「文字+符号」文本。"
+    },
+    {
+      "id": "F1",
+      "category": "functional",
+      "condition": "初次加载（无 localStorage）：矩阵为 6 行 × 8 列共 48 个可切换单元格；菜单总计 17；gluten 列计数 4、milk 列计数 5；默认选中 Scones，明细为「含：gluten、eggs、milk」，徽标为「无麸质✗」「无乳✗」「无坚果✓」（data-pass 依次 false/false/true）。",
+      "how": "Playwright 新建上下文打开页面，统计 tr[data-dish]、th[data-allergen-col]、[data-cell] 数量，读取 [data-total=matrix]、[data-col-count=gluten/milk]、[data-testid=detail-dish]、[data-testid=detail-contains] 与 [data-badge] 的文本及 data-pass。",
+      "command": "npm run checks -- --id F1",
+      "expected": "PASS F1；grid=6×8 (48 cells), total=17, gluten=4, milk=5, detail=「含：gluten、eggs、milk」, badges=「无麸质✗ / 无乳✗ / 无坚果✓」。"
+    },
+    {
+      "id": "F2",
+      "category": "functional",
+      "condition": "选中 Lemon Polenta Cake 后点击其 nuts 单元格：该行合计 2、nuts 列计数 0、菜单总计 16、无坚果徽标变为「无坚果✓」；再次点击同一格恢复该行 3、nuts 列 1、菜单总计 17、徽标恢复「无坚果✗」。",
+      "how": "点击 [data-dish-select=lemon-polenta-cake]，再点击两次 [data-cell][data-dish=lemon-polenta-cake][data-allergen=nuts]，每次读取行合计、列计数、总计与 nut-free 徽标文本/data-pass。",
+      "command": "npm run checks -- --id F2",
+      "expected": "PASS F2；第 1 次点击后 row=2、nuts col=0、total=16、badge=「无坚果✓」；第 2 次后 row=3、nuts col=1、total=17。"
+    },
+    {
+      "id": "F3",
+      "category": "functional",
+      "condition": "点击选中 Wild Mushroom Risotto：明细为「含：milk、soya」，徽标为「无麸质✓」「无乳✗」「无坚果✓」（data-pass true/false/true）；焦点在菜名按钮上时按 Enter 可选中 Scones，在 Risotto 菜名按钮上按 Space 可选中 Wild Mushroom Risotto。",
+      "how": "点击 Risotto 菜名按钮读取明细与徽标；聚焦 [data-dish-select=scones] 按 Enter，聚焦 [data-dish-select=wild-mushroom-risotto] 按 Space，读取 detail-dish 与 aria-pressed。",
+      "command": "npm run checks -- --id F3",
+      "expected": "PASS F3；Risotto detail=「含：milk、soya」，徽标「无麸质✓ / 无乳✗ / 无坚果✓」；Enter→Scones、Space→Wild Mushroom Risotto。"
+    },
+    {
+      "id": "F4",
+      "category": "functional",
+      "condition": "点击「导出菜单摘要」后显示 6 行文本，首行为「Scones: gluten, eggs, milk」；取消 Scones 的 gluten 后：gluten 列计数 3、Scones 行合计 2、菜单总计 16、无麸质徽标变「无麸质✓」、明细变「含：eggs、milk」，且已显示的摘要首行同步变为「Scones: eggs, milk」（仍为 6 行）。",
+      "how": "点击 [data-action=export] 并等待 [data-testid=summary] 可见，读取 6 行摘要；点击 [data-cell][data-dish=scones][data-allergen=gluten]，重新读取列计数、行合计、总计、徽标、明细与摘要各行。",
+      "command": "npm run checks -- --id F4",
+      "expected": "PASS F4；before 首行「Scones: gluten, eggs, milk」；after 首行「Scones: eggs, milk」，gluten col=3、Scones row=2、total=16、badge=「无麸质✓」。"
+    },
+    {
+      "id": "F5",
+      "category": "functional",
+      "condition": "选中 Lemon Polenta Cake 并取消其 nuts 后：localStorage 键「allerline-matrix」存在，且记录 version=1、selected=lemon-polenta-cake、nuts=false；刷新页面后保持总计 16、Polenta 行合计 2、nuts 列计数 0、明细 Lemon Polenta Cake、无坚果✓；点击「重置矩阵」后回到总计 17、Scones、明细「含：gluten、eggs、milk」，该键被移除，摘要区域隐藏；再次刷新仍为 17 与 Scones。",
+      "how": "执行选中与切换，读取 localStorage；page.reload 后读取状态与徽标；点击 [data-action=reset] 后读取状态、localStorage 与 [data-testid=summary-wrap] 的 hidden 属性；再次 reload 复核。",
+      "command": "npm run checks -- --id F5",
+      "expected": "PASS F5；stored=True；刷新后 total=16、selected=Lemon Polenta Cake、nuts col=0；重置后 total=17、selected=Scones、key=null、summary hidden=True；二次刷新仍为 17 与 Scones。"
+    },
+    {
+      "id": "Q1",
+      "category": "quantitative",
+      "condition": "在 reference/ 下执行 npm run build：退出码 0，且产出非空的 dist/index.html（构建脚本先执行 tsc --noEmit 类型检查，再执行 vite build）。",
+      "how": "运行 npm run build，记录退出码；检查 reference/dist/index.html 存在且字节数 > 0，统计 dist 文件数。",
+      "command": "npm run checks -- --id Q1",
+      "expected": "PASS Q1；npm run build EXIT=0；dist/index.html 存在且非空；dist 文件数 > 0。"
+    },
+    {
+      "id": "Q2",
+      "category": "quantitative",
+      "condition": "执行 npm test（vitest run）：退出码 0，测试全过且失败 0；通过用例包含对 matrix.ts 的六类断言：初始 17/gluten 4/milk 5、toggleCell 两次往返恢复初始、Risotto 徽标 true/false/true、exportSummary 恰 6 行且首行「Scones: gluten, eggs, milk」、serialize/parse 往返一致、reset 恢复初始。",
+      "how": "运行 npm test -- --reporter=json --outputFile=<临时文件>，解析 numTotalTests、numPassedTests、numFailedTests、success 与各用例标题；核对六个指定断言标题均在 passed 列表中。",
+      "command": "npm run checks -- --id Q2",
+      "expected": "PASS Q2；npm test EXIT=0；passed=11/11、failed=0；six required assertions found 6/6。"
+    },
+    {
+      "id": "Q3",
+      "category": "quantitative",
+      "condition": "在 1440×900、820×1180、390×844 三个视口分别执行：加载 → 点击 Polenta nuts → 选中 Risotto → 点击导出 → 取消 Scones gluten → 刷新 → 点击重置；浏览器控制台 error 数为 0、未捕获页面 error 数为 0。",
+      "how": "每个视口新建上下文并监听 console(type=error)、pageerror、requestfailed；执行固定交互序列，结束后汇总错误列表。",
+      "command": "npm run checks -- --id Q3",
+      "expected": "PASS Q3；3 个视口序列，console errors=0、page errors=0（附加观测 failed requests=0）。"
+    },
+    {
+      "id": "Q4",
+      "category": "quantitative",
+      "condition": "对构建产物运行 Lighthouse（Chromium，mobile，simulated throttling，仅 performance 类别）：性能得分 ≥ 90，CLS < 0.1，LCP < 2.5 s。",
+      "how": "通过本地静态服务器提供 dist，调用 lighthouse CLI（--form-factor=mobile --throttling-method=simulate --only-categories=performance）生成 JSON 报告，读取 categories.performance.score 与 audits[largest-contentful-paint]、audits[cumulative-layout-shift]。",
+      "command": "npm run checks -- --id Q4",
+      "expected": "PASS Q4；Lighthouse mobile：performance ≥ 90、LCP < 2500ms、CLS < 0.1。"
+    },
+    {
+      "id": "Q5",
+      "category": "quantitative",
+      "condition": "首屏 JS（dist/index.html 中 <script src> 与 rel=modulepreload 引用的 JS 文件，gzip 后合计）≤ 45 KB（46080 字节）；运行期依赖仅 vanjs-core，package.json 的依赖/开发依赖与 dist 全部 JS 不含 react、vue、svelte、solid、lit、preact、alpine、mithril、angular、qwik、ember、aurelia、backbone、hyperapp、htmx、elm、marko、stencil 等禁用运行时（声明 0、标记命中 0）；rubric/checks.json 含 15 条，每条 command 均为「npm run checks -- --id <ID>」，可逐条执行并输出 PASS/FAIL 与实测值。",
+      "how": "解析 dist/index.html 引用并 gzip（level 9）求和；扫描 package.json 与 dist/**/*.js 的运行时标记正则；校验 checks.json 条目数、必填字段与逐条命令格式。",
+      "command": "npm run checks -- --id Q5",
+      "expected": "PASS Q5；首屏 JS gzip ≤ 46080 bytes（约 9 KB 量级）、banned declared=0、runtime marker hits=0、checks.json items=15 且 15/15 有条目命令。"
+    }
+  ]
+}
